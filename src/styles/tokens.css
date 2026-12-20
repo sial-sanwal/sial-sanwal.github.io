@@ -1,41 +1,55 @@
 :root {
-  /* Dark Graphite ramp (default) */
-  --bg-deep: #0f0f10;
-  --bg-page: #141415;
-  --bg-card: #19191b;
-  --bg-raised: #232325;
-  --bg-hover: #2a2a2d;
+  /* Light Editorial Graphite ramp (DEFAULT) */
+  --bg-page: #f8f9fa;
+  --bg-band: #f1f4f6;
+  --bg-card: #ffffff;
+  --bg-raised: #f1f4f6;
+  --bg-hover: #e8edf0;
+  --bg-deep: #f4f6f8;
 
-  --text-primary: #ededed;
-  --text-secondary: #a1a1a6;
-  --text-muted: #85858b;
+  --text-primary: #111827;
+  --text-secondary: #4b5565;
+  --text-muted: #6b7487;
 
-  --hairline: rgba(237, 237, 237, 0.08);
-  --hairline-strong: rgba(237, 237, 237, 0.16);
-  --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --hairline: rgba(17, 24, 39, 0.08);
+  --hairline-strong: rgba(17, 24, 39, 0.16);
+  --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
-  /* Single restrained accent from audio/systems telemetry world */
-  --accent: #2dd4bf;
-  --accent-dim: rgba(45, 212, 191, 0.14);
-  --accent-border: rgba(45, 212, 191, 0.32);
+  /* Editorial Signal Teal accent (WCAG AA+ on white) */
+  --accent: #0f766e;
+  --accent-bright: #0d9488;
+  --accent-dim: rgba(15, 118, 110, 0.09);
+  --accent-border: rgba(15, 118, 110, 0.28);
 
-  /* Primary CTA (high-contrast neutral on dark) */
-  --btn-primary-bg: #ededed;
-  --btn-primary-text: #141415;
-  --btn-primary-hover: #ffffff;
+  /* Primary CTA (crisp editorial charcoal on light) */
+  --btn-primary-bg: #111827;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #1f2937;
 
   /* Semantic */
-  --positive: #4cc38a;
-  --positive-bg: rgba(76, 195, 138, 0.12);
+  --positive: #0f766e;
+  --positive-bg: rgba(15, 118, 110, 0.1);
 
-  /* Surface shadows (minimal on dark, depth via surface steps & hairlines) */
-  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.48);
+  /* Crisp neutral elevation */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --shadow-console: 0 24px 60px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 16px 40px rgba(15, 23, 42, 0.12);
+
+  /* Persistent dark hardware centerpiece tokens */
+  --console-bg: #0f1216;
+  --console-surface: #161a20;
+  --console-raised: #1e242c;
+  --console-border: rgba(255, 255, 255, 0.1);
+  --console-border-strong: rgba(255, 255, 255, 0.18);
+  --console-text: #f1f5f9;
+  --console-muted: #94a3b8;
+  --console-accent: #2dd4bf;
 
   /* Typography */
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  /* Radii (strict nested scale) */
+  /* Radii (nested scale) */
   --r-xs: 6px;
   --r-sm: 8px;
   --r-md: 12px;
@@ -48,36 +62,39 @@
   --t-slow: 360ms;
 
   /* Layout */
-  --max-width: 1280px;
-  --nav-height: 56px;
+  --max-width: 1200px;
+  --nav-height: 60px;
 }
 
-[data-theme='light'] {
-  --bg-deep: #f4f4f5;
-  --bg-page: #fafafa;
-  --bg-card: #ffffff;
-  --bg-raised: #f4f4f5;
-  --bg-hover: #eaecef;
+[data-theme='dark'] {
+  --bg-page: #111315;
+  --bg-band: #15181c;
+  --bg-card: #181b20;
+  --bg-raised: #21252c;
+  --bg-hover: #2a2f38;
+  --bg-deep: #0e1013;
 
-  --text-primary: #171717;
-  --text-secondary: #525252;
-  --text-muted: #737373;
+  --text-primary: #ededef;
+  --text-secondary: #a1a7b3;
+  --text-muted: #7c8391;
 
-  --hairline: rgba(23, 23, 23, 0.09);
-  --hairline-strong: rgba(23, 23, 23, 0.18);
-  --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --hairline: rgba(237, 237, 239, 0.08);
+  --hairline-strong: rgba(237, 237, 239, 0.16);
+  --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 
-  --accent: #0f766e;
-  --accent-dim: rgba(15, 118, 110, 0.1);
-  --accent-border: rgba(15, 118, 110, 0.28);
+  --accent: #2dd4bf;
+  --accent-bright: #5eead4;
+  --accent-dim: rgba(45, 212, 191, 0.12);
+  --accent-border: rgba(45, 212, 191, 0.32);
 
-  --btn-primary-bg: #171717;
-  --btn-primary-text: #fafafa;
-  --btn-primary-hover: #2c2c2e;
+  --btn-primary-bg: #ededef;
+  --btn-primary-text: #111315;
+  --btn-primary-hover: #ffffff;
 
-  --positive: #15803d;
-  --positive-bg: rgba(21, 128, 61, 0.1);
+  --positive: #4cc38a;
+  --positive-bg: rgba(76, 195, 138, 0.12);
 
-  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.08);
+  --shadow-card: none;
+  --shadow-console: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
-

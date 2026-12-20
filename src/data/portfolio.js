@@ -2,7 +2,7 @@ export const profile = {
   name: 'Sanwal Khan',
   role: 'Senior Artificial Intelligence Engineer',
   location: 'Faisalabad, Pakistan',
-  availability: 'Remote & Global',
+  availability: 'Available for Senior AI roles & builds',
   nationality: 'Pakistani',
   phone: '+92 304 7127020',
   phoneHref: 'tel:+923047127020',
@@ -12,37 +12,160 @@ export const profile = {
   linkedin: 'https://linkedin.com/in/sanwal-khan',
   linkedinLabel: 'linkedin.com/in/sanwal-khan',
   photo: './assets/sanwal-khan.jpg',
-  headline: 'Voice AI, agentic workflows, and production ML systems',
+  headlineLead: 'Demos are the easy part. I engineer AI that',
+  headlineAccent: 'ships',
+  headlineEnd: '.',
   subhead:
-    'Senior AI Engineer architecting low-latency LiveKit and Twilio voice platforms, multi-agent RAG pipelines, and computer vision deployments on AWS and GCP.',
-  summary:
-    'Specializing in end-to-end multimodal systems from model research and prompt architecture to Dockerized cloud deployments. Led AI engineering teams as Department Head and Tech Lead while shipping real-time voice agents, enterprise CRM automations, and healthcare AI.'
+    'Senior AI Engineer architecting ultra-low latency LiveKit and Twilio voice platforms, multi-agent RAG workflows, and production computer vision on AWS and GCP.',
+  aboutHeadlineLead: 'Started in vision research. Now shipping',
+  aboutHeadlineAccent: 'voice and agentic AI',
+  aboutParagraphs: [
+    'My work started with deep learning and computer vision at Government College University Faisalabad (BSCS) and live surveillance research at FAST-National University CFD, building custom YOLOv8 pipelines for real-time tracking and anomaly detection.',
+    'From there I stepped into leadership as AI Department Head and Tech Lead at SOC Solutions LLC, mentoring cross-functional teams and deploying LLM, RAG, and vision systems across AWS and GCP, followed by contributing to Awaaz-e-Sehat — a maternal healthcare AI platform at LUMS.',
+    'Today as a Senior AI Engineer at Botmer International, I focus on full-lifecycle Voice AI (LiveKit, Twilio SIP, OpenAI Realtime), hybrid OpenAI + Ollama agent pipelines, and Qdrant retrieval systems engineered for low latency and predictable unit economics.'
+  ]
 };
 
-export const keyStats = [
+export const proofStrip = [
   {
-    label: 'Voice pipeline cost reduction',
-    value: '70–80%',
-    detail: 'Custom STT/TTS vs Vapi',
-    positive: true
+    figure: '70–80% lower voice cost',
+    detail: 'Custom LiveKit + Twilio SIP + streaming STT/TTS replacing Vapi in production.'
   },
   {
-    label: 'Production & research builds',
-    value: '13',
-    detail: 'Voice, RAG, vision, n8n',
-    positive: false
+    figure: 'AI Dept Head & Tech Lead',
+    detail: 'Led cross-functional AI teams at SOC Solutions LLC; current Senior AI Engineer at Botmer.'
   },
   {
-    label: 'Engineering tenure',
-    value: '4+ yrs',
-    detail: '2022–2026 across 5 roles',
-    positive: false
+    figure: '13 production & research systems',
+    detail: 'Spanning omnichannel Voice AI, maternal healthcare (LUMS), RAG, and live YOLOv8 vision.'
+  }
+];
+
+export const businessOutcomes = [
+  {
+    icon: 'phone',
+    title: 'Cut voice AI infrastructure cost',
+    description:
+      'Replace expensive managed voice wrappers with self-hosted LiveKit, Twilio SIP Trunking, and custom streaming STT/TTS pipelines.',
+    metric: '70–80% reduction vs Vapi'
   },
   {
-    label: 'Leadership scope',
-    value: 'Dept Head',
-    detail: 'AI Tech Lead, SOC Solutions',
-    positive: false
+    icon: 'layers',
+    title: 'Automate CRM and calendar ops',
+    description:
+      'Connect autonomous agents directly to Zoho CRM, Google Calendar (OAuth2), PostgreSQL listeners, and n8n webhooks for 24/7 execution.',
+    metric: 'Inbound & outbound 24/7'
+  },
+  {
+    icon: 'search',
+    title: 'Ground LLMs in company data',
+    description:
+      'Ingest PDFs, docs, and live SERP competitor data into Qdrant and FAISS vector stores with hybrid OpenAI + local Ollama inference.',
+    metric: 'Hybrid cloud + local LLMs'
+  },
+  {
+    icon: 'eye',
+    title: 'Deploy real-time vision analytics',
+    description:
+      'Ship custom-trained YOLOv8 and OpenCV pipelines for live camera tracking, crowd analytics, fall/smoke alerts, and object classification.',
+    metric: 'Live stream inference'
+  }
+];
+
+export const capabilityLayers = [
+  {
+    step: '01',
+    title: 'Voice AI & Real-Time Telephony',
+    summary: 'Ultra-low latency SIP trunking, WebRTC audio rooms, custom STT/TTS, and answering machine detection.',
+    skills: [
+      'LiveKit',
+      'Twilio (SIP Trunking / Voice)',
+      'OpenAI Realtime API',
+      'Custom STT / TTS Pipelines',
+      'Vapi Cost Optimization',
+      'WebSockets',
+      'Answering Machine Detection (AMD)'
+    ]
+  },
+  {
+    step: '02',
+    title: 'Agentic Systems & Enterprise Integrations',
+    summary: 'Multi-agent graphs with secure OAuth2 tool calling across CRM, calendar, CMS, and event webhooks.',
+    skills: [
+      'LangGraph',
+      'Autonomous Agents',
+      'Function Calling',
+      'LangChain',
+      'LlamaIndex',
+      'Zoho CRM API',
+      'Google Calendar API (OAuth2)',
+      'WordPress REST API',
+      'Serper API',
+      'DataForSEO',
+      'n8n',
+      'Webhooks'
+    ]
+  },
+  {
+    step: '03',
+    title: 'LLMs, Generative AI & Vector RAG',
+    summary: 'Hybrid cloud and local inference paired with dense vector retrieval, PDF ingestion, and model fine-tuning.',
+    skills: [
+      'OpenAI GPT-4o',
+      'Ollama (Llama 3.2)',
+      'LLaMA',
+      'Groq',
+      'Qdrant',
+      'FAISS',
+      'Pinecone',
+      'Chroma',
+      'RAG Pipelines',
+      'Fine-Tuning',
+      'Stable Diffusion',
+      'GANs',
+      'NLP'
+    ]
+  },
+  {
+    step: '04',
+    title: 'Computer Vision & Applied Analytics',
+    summary: 'Custom dataset curation, real-time object detection, tracking, segmentation, and analytics dashboards.',
+    skills: [
+      'YOLOv8',
+      'Vision Transformers (ViT)',
+      'PyTorch',
+      'TensorFlow',
+      'Keras',
+      'OpenCV',
+      'LabelStudio',
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'Plotly',
+      'D3.js',
+      'Tableau'
+    ]
+  },
+  {
+    step: '05',
+    title: 'Backend, Cloud & AI-Native Delivery',
+    summary: 'Containerized APIs, relational/vector databases, and production deployments across major cloud providers.',
+    skills: [
+      'Python',
+      'FastAPI',
+      'Flask',
+      'Django',
+      'PostgreSQL',
+      'MongoDB',
+      'Docker',
+      'Kubernetes',
+      'AWS (EC2, S3)',
+      'GCP (VMs, Buckets)',
+      'Azure (VMs, Blob)',
+      'Contabo',
+      'Cursor',
+      'Claude Code'
+    ]
   }
 ];
 
@@ -50,128 +173,132 @@ export const architectureBlueprints = [
   {
     id: 'voice-sip',
     tabLabel: 'Voice AI',
-    title: 'Agentox Alexor — Real-time SIP & Voice Pipeline',
-    subtitle: 'LiveKit + Twilio SIP Trunking + Custom STT/TTS',
+    title: 'Agentox Alexor · Real-time SIP Stack',
+    subtitle: 'LiveKit + Twilio SIP + Custom STT/TTS',
     metricLabel: 'Cost vs Vapi',
     metricValue: '-75% avg',
-    statusText: 'Inbound & outbound campaigns',
     waveformSeed: 1,
-    stages: [
-      {
-        step: '01',
-        name: 'Telephony & Ingress',
-        tech: 'Twilio SIP · LiveKit WebRTC · AMD',
-        detail: 'Dynamic Web calls, test calls, and automated dialing triggered by PostgreSQL LISTEN/NOTIFY'
-      },
-      {
-        step: '02',
-        name: 'Streaming Audio Loop',
-        tech: 'OpenAI Realtime · Custom STT/TTS · WebSockets',
-        detail: 'Low-latency full-duplex speech pipeline replacing managed voice wrappers at 70–80% lower cost'
-      },
-      {
-        step: '03',
-        name: 'Grounded Context & Memory',
-        tech: 'Qdrant Vector DB · Cloudinary · PDF Ingestion',
-        detail: 'Company PDFs parsed into Qdrant embeddings and injected live into active call agent streams'
-      },
-      {
-        step: '04',
-        name: 'Autonomous Actions & Billing',
-        tech: 'OAuth2 · Zoho CRM · Google Calendar · Flask',
-        detail: 'Timezone-aware booking, automated lead mapping, call status telemetry, and micro-billing webhooks'
-      }
+    layers: [
+      { code: 'L4', name: 'CRM & Calendar Actions', tech: 'Zoho CRM · Google Calendar OAuth2 · Billing' },
+      { code: 'L3', name: 'Agentic RAG & Memory', tech: 'Qdrant Vector DB · PDF Ingestion · OpenAI / Ollama' },
+      { code: 'L2', name: 'Streaming Voice Loop', tech: 'OpenAI Realtime · Custom STT/TTS · AMD' },
+      { code: 'L1', name: 'SIP & Event Ingress', tech: 'Twilio SIP Trunking · LiveKit WebRTC · PostgreSQL' }
     ],
     breakdown: [
-      { label: 'SIP + WebRTC media', share: 18, note: 'LiveKit edge' },
-      { label: 'Custom STT + VAD', share: 24, note: 'Streaming audio' },
-      { label: 'LLM + Qdrant RAG', share: 38, note: 'OpenAI / Ollama' },
-      { label: 'TTS + Tool webhooks', share: 20, note: 'Zoho / Calendar' }
+      { label: 'SIP + WebRTC', share: 18 },
+      { label: 'Custom STT', share: 24 },
+      { label: 'LLM + Qdrant', share: 38 },
+      { label: 'TTS + CRM', share: 20 }
     ]
   },
   {
     id: 'agentic-rag',
     tabLabel: 'Agentic RAG',
-    title: 'Hybrid Multi-Agent Content & Knowledge Engine',
-    subtitle: 'LangGraph + OpenAI GPT-4o + Local Ollama (Llama 3.2)',
-    metricLabel: 'Inference strategy',
+    title: 'Hybrid Multi-Agent SEO & RAG Engine',
+    subtitle: 'LangGraph + GPT-4o + Local Ollama (Llama 3.2)',
+    metricLabel: 'Routing',
     metricValue: 'Hybrid LLM',
-    statusText: 'Autonomous research to publish',
     waveformSeed: 2,
-    stages: [
-      {
-        step: '01',
-        name: 'Topic Queue & Triggers',
-        tech: 'Google Sheets API · n8n Webhooks',
-        detail: 'Dynamic queue ingestion for editorial schedules, inventory sync, and automated email routing'
-      },
-      {
-        step: '02',
-        name: 'Competitor & Vector Retrieval',
-        tech: 'Serper API · DataForSEO · Qdrant / FAISS',
-        detail: 'Live SERP competitor analysis paired with dense vector similarity search over private knowledge'
-      },
-      {
-        step: '03',
-        name: 'Hybrid Orchestration',
-        tech: 'LangGraph · GPT-4o · Ollama Llama 3.2 · Groq',
-        detail: 'Routes reasoning steps to frontier APIs and structured bulk passes to local Ollama models'
-      },
-      {
-        step: '04',
-        name: 'Direct CMS Publishing',
-        tech: 'WordPress REST API · Rank Math · DALL·E 3',
-        detail: 'Generates clean long-form HTML, focus keywords, categories, and featured artwork directly to production'
-      }
+    layers: [
+      { code: 'L4', name: 'Autonomous Publishing', tech: 'WordPress REST · Rank Math · DALL·E 3' },
+      { code: 'L3', name: 'Hybrid Model Synthesis', tech: 'GPT-4o Frontier + Ollama Llama 3.2 Local' },
+      { code: 'L2', name: 'SERP & Vector Grounding', tech: 'Serper API · DataForSEO · Qdrant / FAISS' },
+      { code: 'L1', name: 'Queue & Trigger Layer', tech: 'Google Sheets API · n8n Webhooks · Flask' }
     ],
     breakdown: [
-      { label: 'SERP & vector retrieval', share: 22, note: 'Serper + Qdrant' },
-      { label: 'Frontier synthesis', share: 34, note: 'GPT-4o / Groq' },
-      { label: 'Local refinement', share: 28, note: 'Ollama Llama 3.2' },
-      { label: 'CMS & SEO metadata', share: 16, note: 'WP REST API' }
+      { label: 'SERP + RAG', share: 22 },
+      { label: 'GPT-4o plan', share: 34 },
+      { label: 'Local Llama', share: 28 },
+      { label: 'WP publish', share: 16 }
     ]
   },
   {
     id: 'vision-stream',
     tabLabel: 'Vision Stream',
-    title: 'Real-Time Video Analytics & Edge Inference',
-    subtitle: 'YOLOv8 + OpenCV + TensorFlow + Flask Dashboard',
-    metricLabel: 'Detection scope',
-    metricValue: 'Multi-class',
-    statusText: 'Live CCTV stream analytics',
+    title: 'Real-Time Video Analytics Pipeline',
+    subtitle: 'YOLOv8 + OpenCV + TensorFlow + Flask',
+    metricLabel: 'Inference',
+    metricValue: 'Live CCTV',
     waveformSeed: 3,
-    stages: [
-      {
-        step: '01',
-        name: 'Live Stream Capture',
-        tech: 'OpenCV · RTSP / Camera Feeds',
-        detail: 'Frame ingestion and preprocessing for real-time surveillance and crowd monitoring'
-      },
-      {
-        step: '02',
-        name: 'Object & Anomaly Inference',
-        tech: 'YOLOv8 · PyTorch · TensorFlow · ViT',
-        detail: 'Custom-trained detectors for person tracking, counting, fall detection, and smoke alerts'
-      },
-      {
-        step: '03',
-        name: 'Tracking & Aggregation',
-        tech: 'Python · NumPy · Pandas · MongoDB',
-        detail: 'Computes peak crowd windows, dwell durations, and multi-object trajectories per camera zone'
-      },
-      {
-        step: '04',
-        name: 'Operator Dashboard',
-        tech: 'Flask · Plotly · Docker · Cloud VM',
-        detail: 'Real-time alert feed and automated crowd reporting built during FAST University research'
-      }
+    layers: [
+      { code: 'L4', name: 'Surveillance Dashboard', tech: 'Flask · Plotly Crowd Reports · Alerts' },
+      { code: 'L3', name: 'Tracking & Zone State', tech: 'Peak Windows · Dwell Time · MongoDB' },
+      { code: 'L2', name: 'Detection & Anomaly', tech: 'YOLOv8 · Fall & Smoke Detection · PyTorch' },
+      { code: 'L1', name: 'Live Stream Ingestion', tech: 'OpenCV Frame Pipeline · GPU Inference' }
     ],
     breakdown: [
-      { label: 'Frame decode & resize', share: 15, note: 'OpenCV pipeline' },
-      { label: 'YOLOv8 inference', share: 48, note: 'GPU / TensorFlow' },
-      { label: 'Tracker & fall/smoke', share: 22, note: 'Zone state' },
-      { label: 'MongoDB & Plotly UI', share: 15, note: 'Live dashboard' }
+      { label: 'Frame decode', share: 15 },
+      { label: 'YOLOv8 GPU', share: 48 },
+      { label: 'Zone tracker', share: 22 },
+      { label: 'Mongo + UI', share: 15 }
     ]
+  }
+];
+
+export const caseStudies = [
+  {
+    projectId: 'agentox-alexor',
+    eyebrow: 'Voice AI · Omnichannel Platform',
+    period: 'Dec 2025 – Feb 2026',
+    title: 'Agentox Alexor — 24/7 SIP voice, RAG, and CRM automation',
+    challenge:
+      'Enterprises needed one unified voice backend capable of handling Web calls, test calls, and automated outbound/inbound dialing while syncing leads and meetings in real time.',
+    built:
+      'Architected a LiveKit + Twilio SIP Trunking backend triggered by PostgreSQL listeners, paired with OAuth2 Zoho CRM & Google Calendar agents, Qdrant PDF RAG, hybrid OpenAI/Ollama pipelines, and micro-billing webhooks.',
+    outcome:
+      'Delivered a production 24/7 virtual assistant with timezone-aware scheduling, automated lead field mapping, answering machine detection (AMD), and live call duration telemetry.',
+    diagramTitle: 'Agentox Alexor · Live Call & Tool Flow',
+    diagramBadge: 'LiveKit + Twilio SIP',
+    diagramNodes: [
+      { step: '01', label: 'PostgreSQL Listener', sub: 'Triggers inbound & outbound dialing campaigns' },
+      { step: '02', label: 'Twilio SIP + LiveKit', sub: 'Low-latency WebRTC audio + AMD status tracking' },
+      { step: '03', label: 'Qdrant + Cloudinary RAG', sub: 'Extracts PDF context into live voice streams' },
+      { step: '04', label: 'OAuth2 Tool Execution', sub: 'Zoho CRM logging + Google Calendar booking' },
+      { step: '05', label: 'Micro-Billing & Webhooks', sub: 'Real-time call duration metering over REST/WS' }
+    ],
+    stack: ['Python', 'LiveKit', 'Twilio SIP', 'OpenAI', 'Ollama', 'Qdrant', 'PostgreSQL', 'Zoho CRM', 'Google Calendar']
+  },
+  {
+    projectId: 'livekit-voice-agent',
+    eyebrow: 'Voice AI · Cost Engineering',
+    period: 'Nov 2025 – Dec 2025',
+    title: 'Real-time voice agent cutting production cost 70–80% vs Vapi',
+    challenge:
+      'High-volume hospital appointment and real estate inquiry lines faced prohibitive per-minute platform costs and rigid turn-taking limits on managed voice wrappers.',
+    built:
+      'Engineered a custom streaming STT/TTS pipeline integrated directly with LiveKit, OpenAI Realtime API, and Twilio outbound calling over WebSockets.',
+    outcome:
+      'Achieved 70–80% cost reduction compared to Vapi while delivering human-like turn latency and high conversational accuracy in production.',
+    diagramTitle: 'Voice Cost & Turn-Latency Architecture',
+    diagramBadge: '70–80% lower cost',
+    diagramNodes: [
+      { step: '01', label: 'Twilio Outbound SIP', sub: 'Hospital appointments & real estate calls' },
+      { step: '02', label: 'LiveKit Media Server', sub: 'Sub-second bidirectional WebRTC audio room' },
+      { step: '03', label: 'Custom STT / TTS Loop', sub: 'Eliminates managed wrapper per-minute markup' },
+      { step: '04', label: 'OpenAI Realtime Core', sub: 'Natural interruption handling & tool calls' }
+    ],
+    stack: ['Python', 'LiveKit', 'Twilio', 'OpenAI Realtime API', 'Custom STT/TTS', 'WebSockets', 'Cloud Deploy']
+  },
+  {
+    projectId: 'automated-ai-blog',
+    eyebrow: 'Agentic AI · Hybrid Inference',
+    period: 'Dec 2025 – Jan 2026',
+    title: 'Autonomous SEO publishing engine using GPT-4o and local Ollama',
+    challenge:
+      'Editorial teams spent hours researching Google competitors, drafting structured HTML articles, configuring Rank Math SEO fields, and uploading visuals manually.',
+    built:
+      'Built a hybrid pipeline combining OpenAI GPT-4o with local Ollama (Llama 3.2), a Serper API competitor research module, Google Sheets topic queueing, and WordPress REST publishing.',
+    outcome:
+      'Cut content generation costs via local model offloading while automating end-to-end publishing including Rank Math focus keywords, categories, and AI featured images.',
+    diagramTitle: 'Hybrid Content Pipeline · Queue to WordPress',
+    diagramBadge: 'GPT-4o + Llama 3.2',
+    diagramNodes: [
+      { step: '01', label: 'Google Sheets Queue', sub: 'Dynamic editorial topic ingestion (gspread)' },
+      { step: '02', label: 'Serper Competitor Intel', sub: 'Analyzes top-ranking Google search pages' },
+      { step: '03', label: 'Hybrid LLM Drafting', sub: 'GPT-4o reasoning + local Ollama Llama 3.2' },
+      { step: '04', label: 'WordPress REST Publish', sub: 'Auto-sets Rank Math keywords, tags & artwork' }
+    ],
+    stack: ['Python', 'OpenAI API', 'Ollama (Llama 3.2)', 'Serper API', 'Google Sheets API', 'WordPress REST', 'Regex']
   }
 ];
 
@@ -187,21 +314,9 @@ export const experience = [
     highlights: [
       'Architect production voice and multi-agent systems combining LiveKit, Twilio SIP, OpenAI Realtime, and LangGraph.',
       'Design Qdrant-backed retrieval pipelines and hybrid Ollama/OpenAI workflows deployed on Docker and GCP.',
-      'Manage end-to-end delivery across deep learning, computer vision, PostgreSQL event listeners, and n8n automations.'
+      'Manage end-to-end delivery across deep learning, computer vision, PostgreSQL listeners, and n8n automations.'
     ],
-    stack: [
-      'Python',
-      'LiveKit',
-      'Twilio SIP',
-      'OpenAI Realtime',
-      'Ollama',
-      'LangGraph',
-      'Qdrant',
-      'Docker',
-      'GCP',
-      'PostgreSQL',
-      'n8n'
-    ]
+    stack: ['Python', 'LiveKit', 'Twilio SIP', 'OpenAI Realtime', 'Ollama', 'LangGraph', 'Qdrant', 'Docker', 'GCP', 'PostgreSQL', 'n8n']
   },
   {
     company: 'Lahore University of Management Sciences (LUMS)',
@@ -213,7 +328,7 @@ export const experience = [
       'Contributed to Awaaz-e-Sehat, an AI healthcare platform expanding access to maternal healthcare services for women.',
     highlights: [
       'Owned data preprocessing, model training, evaluation, and cloud deployment workflows.',
-      'Collaborated with multidisciplinary research engineers to ship reliable RAG and NLP healthcare pipelines on GCP.'
+      'Collaborated with multidisciplinary engineers to ship reliable RAG and NLP healthcare pipelines on GCP.'
     ],
     stack: ['Python', 'RAG', 'LLM', 'TensorFlow', 'Docker', 'GCP', 'PostgreSQL', 'NLP', 'OpenAI']
   },
@@ -230,20 +345,7 @@ export const experience = [
       'Architected and deployed production models across AWS and GCP using PyTorch, TensorFlow, Hugging Face, and Docker.',
       'Delivered multimodal platforms spanning LangChain, LlamaIndex, Stable Diffusion, LLaMA/Ollama, Groq, and YOLO.'
     ],
-    stack: [
-      'Python',
-      'PyTorch',
-      'TensorFlow',
-      'Hugging Face',
-      'LangChain',
-      'LlamaIndex',
-      'Ollama',
-      'Groq',
-      'YOLO',
-      'AWS',
-      'GCP',
-      'Docker'
-    ]
+    stack: ['Python', 'PyTorch', 'TensorFlow', 'Hugging Face', 'LangChain', 'LlamaIndex', 'Ollama', 'Groq', 'YOLO', 'AWS', 'GCP', 'Docker']
   },
   {
     company: 'FAST-National University CFD',
@@ -281,8 +383,6 @@ export const projects = [
     subtitle: 'Omnichannel AI Voice & Multimodal Platform',
     period: 'Dec 2025 – Feb 2026',
     category: 'Voice AI',
-    featured: true,
-    spanWide: true,
     metric: '24/7 SIP + CRM Automation',
     summary:
       'Ultra-low latency voice AI backend powered by LiveKit and Twilio SIP Trunking supporting Web calls, test calls, and real-time PostgreSQL-triggered outbound/inbound dialing campaigns.',
@@ -293,19 +393,7 @@ export const projects = [
       'Qdrant vector database + Cloudinary RAG knowledge base that extracts text from uploaded PDFs and injects company context into active agent streams.',
       'Micro-billing engine, real-time call telemetry (answering machine detection, call statuses, durations), and webhook processing over REST APIs and WebSockets.'
     ],
-    stack: [
-      'Python',
-      'LiveKit',
-      'Twilio SIP',
-      'OpenAI',
-      'Ollama',
-      'Qdrant',
-      'PostgreSQL',
-      'Zoho CRM API',
-      'Google Calendar API',
-      'WebSockets',
-      'Flask'
-    ]
+    stack: ['Python', 'LiveKit', 'Twilio SIP', 'OpenAI', 'Ollama', 'Qdrant', 'PostgreSQL', 'Zoho CRM API', 'Google Calendar API', 'WebSockets', 'Flask']
   },
   {
     id: 'livekit-voice-agent',
@@ -313,9 +401,7 @@ export const projects = [
     subtitle: 'Production LiveKit & Custom STT/TTS Pipeline',
     period: 'Nov 2025 – Dec 2025',
     category: 'Voice AI',
-    featured: true,
-    spanWide: false,
-    metric: '70–80% cost reduction vs Vapi',
+    metric: '70–80% cost cut vs Vapi',
     summary:
       'Production voice AI agent built on LiveKit, OpenAI Realtime API, and Twilio for hospital appointment scheduling and real estate inquiries.',
     architecture: [
@@ -331,8 +417,6 @@ export const projects = [
     subtitle: 'Hybrid GPT-4o & Local Ollama SEO Pipeline',
     period: 'Dec 2025 – Jan 2026',
     category: 'Agentic & RAG',
-    featured: true,
-    spanWide: false,
     metric: 'End-to-end WP publishing',
     summary:
       'Autonomous SEO blog pipeline combining OpenAI GPT-4o with local Ollama (Llama 3.2) models, competitor SERP research, and automated WordPress publishing.',
@@ -349,8 +433,6 @@ export const projects = [
     subtitle: 'Clinical Speech & Language Therapy Platform',
     period: 'Sep 2023 – Jan 2025',
     category: 'Voice AI',
-    featured: true,
-    spanWide: false,
     metric: 'Kubernetes · Azure & Contabo',
     summary:
       'Deployed speech therapy platform covering stammering, articulation, voice, receptive, and expressive language disorders with personalized exercises and an interactive avatar.',
@@ -367,7 +449,6 @@ export const projects = [
     subtitle: 'Flask REST APIs for Digital Marketing Workflows',
     period: 'Jul 2025',
     category: 'Agentic & RAG',
-    featured: false,
     metric: 'DataForSEO + DALL·E 3',
     summary:
       'Flask-based AI platform generating and optimizing SEO blogs, service pages, and review responses with real-time keyword research and generated visuals.',
@@ -384,7 +465,6 @@ export const projects = [
     subtitle: 'Empathetic Conversational Wellness Companion',
     period: 'Jan 2025 – May 2025',
     category: 'Voice AI',
-    featured: false,
     metric: 'Dynamic TTS scripts',
     summary:
       'Voice companion supporting emotional wellness through guided mood check-ins, breathwork, and dynamic TTS-compatible meditation sessions.',
@@ -400,7 +480,6 @@ export const projects = [
     subtitle: 'Inventory, Email & RAG Data Analyst Workflows',
     period: 'Mar 2025',
     category: 'Automation',
-    featured: false,
     metric: 'Multi-workflow webhooks',
     summary:
       'Event-driven n8n automation architecture powering real-time inventory tracking, automated email responses, and RAG-backed data analyst agents.',
@@ -416,7 +495,6 @@ export const projects = [
     subtitle: 'Customizable Multi-Model Agent Studio',
     period: 'Feb 2025',
     category: 'Agentic & RAG',
-    featured: false,
     metric: 'Groq + Tavily search',
     summary:
       'Interactive Streamlit workspace enabling users to configure custom system prompts, swap between Groq and OpenAI models, and run live Tavily web search.',
@@ -432,7 +510,6 @@ export const projects = [
     subtitle: 'FAISS Vector Retrieval & Grounded Q&A',
     period: 'Feb 2025',
     category: 'Agentic & RAG',
-    featured: false,
     metric: 'FAISS similarity search',
     summary:
       'Retrieval-Augmented Generation engine indexing dense document embeddings in FAISS for low-latency semantic search and factual answers.',
@@ -448,7 +525,6 @@ export const projects = [
     subtitle: 'FAST University Real-Time Surveillance System',
     period: 'Jul 2023 – Sep 2023',
     category: 'Computer Vision',
-    featured: false,
     metric: 'Live crowd + anomaly detection',
     summary:
       'Flask analytics dashboard performing real-time person detection, tracking, counting, fall detection, and smoke detection on live camera streams.',
@@ -464,7 +540,6 @@ export const projects = [
     subtitle: 'Real-Time Agricultural Vision Classifier',
     period: 'Mar 2023 – Aug 2023',
     category: 'Computer Vision',
-    featured: false,
     metric: '4-class real-time inference',
     summary:
       'Final Year Project classifying potato leaves into healthy, early blight, late blight, and invalid cases across web and mobile apps.',
@@ -480,7 +555,6 @@ export const projects = [
     subtitle: '120-Class YOLOv8 Culinary Intelligence',
     period: 'Apr 2023 – Jun 2023',
     category: 'Computer Vision',
-    featured: false,
     metric: '120 food classes',
     summary:
       'Object detection system recognizing 120 fruit, vegetable, and food classes and predicting recipe combinations for restaurant intelligence.',
@@ -496,7 +570,6 @@ export const projects = [
     subtitle: 'Custom-Annotated Character Identification',
     period: 'May 2023',
     category: 'Computer Vision',
-    featured: false,
     metric: 'LabelStudio custom dataset',
     summary:
       'Fine-tuned YOLOv8 face detection and character recognition model trained on a custom-labeled dataset during internship.',
@@ -508,134 +581,54 @@ export const projects = [
   }
 ];
 
-export const skillDomains = [
+export const processSteps = [
   {
-    domain: 'Voice AI & Real-Time',
-    primary: true,
-    items: [
-      'LiveKit',
-      'Twilio (SIP Trunking / Voice)',
-      'OpenAI Realtime API',
-      'Custom STT / TTS Pipelines',
-      'Vapi Cost Optimization',
-      'WebSockets',
-      'Answering Machine Detection (AMD)'
-    ]
+    step: '01',
+    title: 'Scope & latency budget',
+    detail: 'Define call/query targets, unit economics, and integration boundaries before writing model code.'
   },
   {
-    domain: 'Agentic AI & LLMs',
-    primary: true,
-    items: [
-      'Autonomous Agents',
-      'LangGraph (Multi-Agent)',
-      'Function Calling',
-      'OpenAI GPT',
-      'LLaMA',
-      'Ollama',
-      'LangChain',
-      'LlamaIndex',
-      'Groq',
-      'Tavily'
-    ]
+    step: '02',
+    title: 'Data & retrieval design',
+    detail: 'Structure PDF/document chunking, Qdrant/FAISS indexing, and clean OAuth2 tool contracts.'
   },
   {
-    domain: 'Generative AI & RAG',
-    primary: true,
-    items: [
-      'RAG Pipelines',
-      'Qdrant',
-      'FAISS',
-      'Model Fine-Tuning',
-      'Stable Diffusion',
-      'GANs',
-      'Text-to-Image',
-      'NLP',
-      'Embeddings'
-    ]
+    step: '03',
+    title: 'Prototype & evals',
+    detail: 'Benchmark frontier APIs against local Ollama/Groq options for accuracy and turn latency.'
   },
   {
-    domain: 'Languages & Frameworks',
-    primary: false,
-    items: [
-      'Python',
-      'FastAPI',
-      'Flask',
-      'Django',
-      'PyTorch',
-      'TensorFlow',
-      'Keras',
-      'Hugging Face',
-      'OpenCV',
-      'Streamlit',
-      'Gradio',
-      'n8n',
-      'CoreML',
-      'HTML5 / CSS3'
-    ]
+    step: '04',
+    title: 'Containerized deploy',
+    detail: 'Ship Docker and Kubernetes services on AWS, GCP, or Azure with webhook resilience.'
   },
   {
-    domain: 'Cloud & Deployment',
-    primary: false,
-    items: [
-      'AWS (EC2, S3)',
-      'GCP (VMs, Buckets)',
-      'Azure (VMs, Blob)',
-      'Docker',
-      'Kubernetes',
-      'Contabo',
-      'Cloud-Native Deployments'
-    ]
+    step: '05',
+    title: 'Telemetry & cost tuning',
+    detail: 'Monitor call durations, AMD outcomes, and inference spend to keep production margins tight.'
+  }
+];
+
+export const faqs = [
+  {
+    q: 'What roles or engagements are you open to right now?',
+    a: 'I work with engineering teams in full-time Senior AI Engineer roles as well as focused architecture and build engagements for Voice AI platforms, multi-agent RAG systems, and computer vision pipelines.'
   },
   {
-    domain: 'Databases & Vector Stores',
-    primary: false,
-    items: [
-      'PostgreSQL',
-      'Qdrant',
-      'FAISS',
-      'Pinecone',
-      'Chroma',
-      'MongoDB',
-      'SQL / SQLite',
-      'Firebase'
-    ]
+    q: 'How did you achieve 70–80% cost reduction on Voice AI compared to Vapi?',
+    a: 'Instead of paying per-minute wrapper margins on managed voice platforms, I architected a direct LiveKit + Twilio SIP Trunking stack paired with a custom streaming STT/TTS pipeline and OpenAI Realtime API—giving full control over audio latency and infrastructure spend.'
   },
   {
-    domain: 'Enterprise Integrations',
-    primary: false,
-    items: [
-      'Zoho CRM API',
-      'Google Calendar API (OAuth2)',
-      'WordPress REST API',
-      'Serper API',
-      'DataForSEO',
-      'Cloudinary',
-      'Webhooks',
-      'REST APIs'
-    ]
+    q: 'Can you integrate AI agents with existing enterprise tools and CRMs?',
+    a: 'Yes. I have built production OAuth2 workflows integrating Zoho CRM (lead capture, field mapping, interaction logging), Google Calendar (timezone-aware scheduling), WordPress REST API, Google Sheets, PostgreSQL listeners, and n8n webhooks.'
   },
   {
-    domain: 'Computer Vision',
-    primary: false,
-    items: [
-      'YOLOv8',
-      'Vision Transformers (ViT)',
-      'Object Detection',
-      'Object Segmentation',
-      'Image Classification',
-      'OpenCV',
-      'LabelStudio'
-    ]
+    q: 'Do you support local/open-source models alongside OpenAI APIs?',
+    a: 'Yes. Several of my production systems use hybrid routing—pairing OpenAI GPT-4o or Realtime API for complex reasoning with local Ollama (Llama 3.2) or Groq inference to lower costs and keep sensitive workloads under control.'
   },
   {
-    domain: 'Data Science & Analytics',
-    primary: false,
-    items: ['Pandas', 'NumPy', 'Scikit-learn', 'Statsmodels', 'Plotly', 'Matplotlib', 'Seaborn', 'D3.js', 'Tableau']
-  },
-  {
-    domain: 'AI-Assisted Architecture',
-    primary: false,
-    items: ['Cursor', 'Claude Code', 'Antigravity', 'GitHub Copilot', 'Prompt Engineering for Software Architecture']
+    q: 'How are systems packaged and handed off to internal teams?',
+    a: 'Services are built cleanly in Python (FastAPI or Flask), containerized with Docker or Kubernetes, and deployed to AWS, GCP, Azure, or private servers (Contabo) with clear API contracts and monitoring.'
   }
 ];
 
@@ -645,4 +638,3 @@ export const education = {
   period: '2019 – 2023',
   location: 'Faisalabad, Pakistan'
 };
-

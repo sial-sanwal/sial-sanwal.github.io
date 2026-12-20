@@ -16,10 +16,28 @@ export function mountCommandPalette({ openProject, copyText, toggleTheme }) {
 
   const actions = [
     {
-      label: 'Jump to Featured systems',
+      label: 'Jump to Capabilities',
       meta: 'Section',
-      keywords: 'systems voice architecture featured',
+      keywords: 'capabilities outcomes business voice rag vision',
+      run: () => scrollToSection('#capabilities')
+    },
+    {
+      label: 'Jump to Five engineering layers',
+      meta: 'Section',
+      keywords: 'layers skills stack livekit qdrant python docker',
+      run: () => scrollToSection('#layers')
+    },
+    {
+      label: 'Jump to Production systems',
+      meta: 'Section',
+      keywords: 'systems production case studies agentox voice',
       run: () => scrollToSection('#systems')
+    },
+    {
+      label: 'Jump to All 13 projects archive',
+      meta: 'Section',
+      keywords: 'projects index archive table',
+      run: () => scrollToSection('#projects')
     },
     {
       label: 'Jump to Work experience',
@@ -28,21 +46,15 @@ export function mountCommandPalette({ openProject, copyText, toggleTheme }) {
       run: () => scrollToSection('#experience')
     },
     {
-      label: 'Jump to All projects (13)',
+      label: 'Jump to About Sanwal Khan',
       meta: 'Section',
-      keywords: 'projects index archive',
-      run: () => scrollToSection('#projects')
+      keywords: 'about bio portrait background',
+      run: () => scrollToSection('#about')
     },
     {
-      label: 'Jump to Technical stack',
+      label: 'Jump to FAQ & Contact',
       meta: 'Section',
-      keywords: 'skills stack livekit qdrant python docker',
-      run: () => scrollToSection('#stack')
-    },
-    {
-      label: 'Jump to Contact & education',
-      meta: 'Section',
-      keywords: 'contact email phone gcuf education',
+      keywords: 'faq questions contact email phone',
       run: () => scrollToSection('#contact')
     },
     {
@@ -58,7 +70,7 @@ export function mountCommandPalette({ openProject, copyText, toggleTheme }) {
       run: () => copyText(profile.phone, 'Phone number copied')
     },
     {
-      label: 'Toggle dark / light theme',
+      label: 'Toggle light / dark theme',
       meta: 'Preference',
       keywords: 'theme dark light mode',
       run: () => toggleTheme()
@@ -185,4 +197,3 @@ export function mountCommandPalette({ openProject, copyText, toggleTheme }) {
     }
   });
 }
-

@@ -1,4 +1,15 @@
-import { profile, keyStats, experience, projects, skillDomains, education } from './data/portfolio.js';
+import {
+  profile,
+  proofStrip,
+  businessOutcomes,
+  capabilityLayers,
+  caseStudies,
+  experience,
+  projects,
+  processSteps,
+  faqs,
+  education
+} from './data/portfolio.js';
 import { icon } from './icons.js';
 import { mountTelemetryConsole } from './components/telemetry.js';
 import { createProjectDrawer } from './components/drawer.js';
@@ -37,20 +48,20 @@ function setupTheme() {
   const btn = document.getElementById('theme-toggle-btn');
 
   function syncIcon() {
-    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const theme = document.documentElement.getAttribute('data-theme') || 'light';
     if (btn) {
-      btn.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon', 16);
-      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      btn.innerHTML = icon(theme === 'light' ? 'moon' : 'sun', 15);
+      btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+      btn.setAttribute('title', theme === 'light' ? 'Dark mode' : 'Light mode');
     }
   }
 
   function toggleTheme() {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
-    const next = current === 'dark' ? 'light' : 'dark';
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('sanwal-theme', next);
+    localStorage.setItem('sanwal-theme-v2', next);
     syncIcon();
-    document.dispatchEvent(new CustomEvent('sanwal-theme-changed', { detail: { theme: next } }));
   }
 
   btn?.addEventListener('click', toggleTheme);
@@ -87,26 +98,20 @@ function renderHero() {
   if (!container) return;
 
   container.innerHTML = `
-    <div class="identity-row">
-      <div class="portrait-frame">
-        <img src="${profile.photo}" alt="${profile.name}" width="64" height="64" />
-      </div>
-      <div class="identity-meta">
-        <span class="identity-name">${profile.name}</span>
-        <span class="identity-role">${profile.role}</span>
-        <span class="identity-loc">
-          <span class="status-dot"></span>
-          <span>${profile.location} · ${profile.availability}</span>
-        </span>
-      </div>
+    <div class="status-line">
+      <span class="status-dot"></span>
+      <span>${profile.role} · ${profile.location}</span>
     </div>
 
-    <h1 class="hero-headline">${profile.headline}</h1>
+    <h1 class="hero-headline">
+      ${profile.headlineLead} <span class="accent-word">${profile.headlineAccent}</span>${profile.headlineEnd}
+    </h1>
+
     <p class="hero-subhead">${profile.subhead}</p>
 
     <div class="hero-actions">
       <a href="#systems" class="btn btn-primary">
-        <span>Inspect systems</span>
+        <span>See production systems</span>
         ${icon('arrowRight', 16)}
       </a>
       <button type="button" class="btn btn-secondary" id="hero-copy-email">
@@ -136,149 +141,178 @@ function renderHero() {
   });
 }
 
-function renderStats() {
-  const grid = document.getElementById('stats-grid');
+function renderProofStrip() {
+  const grid = document.getElementById('proof-grid');
   if (!grid) return;
-  grid.innerHTML = keyStats
+
+  grid.innerHTML = proofStrip
     .map(
-      (s) => `
-        <div class="stat-card">
-          <span class="stat-label">${s.label}</span>
-          <span class="stat-value">${s.value}</span>
-          <span class="stat-detail ${s.positive ? 'positive' : ''}">${s.detail}</span>
+      (item) => `
+        <div class="proof-item">
+          <span class="proof-figure">${item.figure}</span>
+          <span class="proof-detail">${item.detail}</span>
         </div>
       `
     )
     .join('');
 }
 
-function renderFeaturedSystems(openProject) {
-  const grid = document.getElementById('featured-grid');
+function renderOutcomes() {
+  const grid = document.getElementById('outcomes-grid');
   if (!grid) return;
 
-  const featured = projects.filter((p) => p.featured);
-  grid.innerHTML = featured
-    .map((p) => {
-      if (p.spanWide) {
-        return `
-          <button type="button" class="project-card span-wide" data-open-project="${p.id}">
-            <div>
-              <div class="card-meta-row">
-                <span class="card-category">
-                  <span class="status-dot"></span>
-                  <span>${p.category} · Flagship platform</span>
-                </span>
-                <span class="card-period">${p.period}</span>
-              </div>
-              <h3 class="card-title">${p.name}</h3>
-              <p class="card-subtitle">${p.subtitle}</p>
-              <div class="card-metric">
-                ${icon('layers', 14)}
-                <span>${p.metric}</span>
-              </div>
-              <p class="card-summary">${p.summary}</p>
-              <div class="tag-row">
-                ${p.stack
-                  .slice(0, 8)
-                  .map((t) => `<span class="tag">${t}</span>`)
-                  .join('')}
-              </div>
-            </div>
-
-            <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 16px; height: 100%;">
-              <ul class="wide-points">
-                ${p.architecture
-                  .slice(0, 4)
-                  .map(
-                    (pt, idx) => `
-                      <li>
-                        <span class="point-idx">0${idx + 1}</span>
-                        <span>${pt}</span>
-                      </li>
-                    `
-                  )
-                  .join('')}
-              </ul>
-              <div class="card-footer">
-                <span>Inspect full architecture</span>
-                ${icon('arrowUpRight', 15)}
-              </div>
-            </div>
-          </button>
-        `;
-      }
-
-      return `
-        <button type="button" class="project-card" data-open-project="${p.id}">
-          <div>
-            <div class="card-meta-row">
-              <span class="card-category">
-                <span class="status-dot"></span>
-                <span>${p.category}</span>
-              </span>
-              <span class="card-period">${p.period}</span>
-            </div>
-            <h3 class="card-title">${p.name}</h3>
-            <p class="card-subtitle">${p.subtitle}</p>
-            <div class="card-metric">
-              ${icon('layers', 14)}
-              <span>${p.metric}</span>
-            </div>
-            <p class="card-summary">${p.summary}</p>
-            <div class="tag-row">
-              ${p.stack
-                .slice(0, 5)
-                .map((t) => `<span class="tag">${t}</span>`)
-                .join('')}
-            </div>
-          </div>
-          <div class="card-footer">
-            <span>Inspect architecture</span>
-            ${icon('arrowUpRight', 15)}
-          </div>
-        </button>
-      `;
-    })
-    .join('');
-
-  grid.querySelectorAll('[data-open-project]').forEach((el) => {
-    el.addEventListener('click', () => openProject(el.dataset.openProject));
-  });
-}
-
-function renderExperience() {
-  const list = document.getElementById('experience-list');
-  if (!list) return;
-
-  list.innerHTML = experience
+  grid.innerHTML = businessOutcomes
     .map(
-      (job) => `
-        <article class="exp-row">
-          <div class="exp-left">
-            <span class="exp-period">${job.period}</span>
-            <span class="exp-location">${job.location}</span>
-            <span class="exp-type">${job.type}</span>
-          </div>
+      (card) => `
+        <article class="outcome-card">
           <div>
-            <div class="exp-head">
-              <h3 class="exp-role">${job.role}</h3>
-              <span class="exp-company">${job.company}</span>
-            </div>
-            <p class="exp-summary">${job.summary}</p>
-            <ul class="exp-bullets">
-              ${job.highlights.map((h) => `<li>${h}</li>`).join('')}
-            </ul>
-            <div class="tag-row">
-              ${job.stack.map((t) => `<span class="tag">${t}</span>`).join('')}
-            </div>
+            <div class="outcome-icon">${icon(card.icon, 18)}</div>
+            <h3 class="outcome-title">${card.title}</h3>
+            <p class="outcome-desc">${card.description}</p>
           </div>
+          <div class="outcome-metric">${card.metric}</div>
         </article>
       `
     )
     .join('');
 }
 
-function setupProjectsIndex(openProject) {
+function renderCapabilityLayers(onSelectTech) {
+  const list = document.getElementById('layers-list');
+  if (!list) return;
+
+  // Open layer 01 and 02 initially for immediate scannability
+  const openSet = new Set([0, 1]);
+
+  function draw() {
+    list.innerHTML = capabilityLayers
+      .map((layer, idx) => {
+        const isOpen = openSet.has(idx);
+        return `
+          <div class="layer-row ${isOpen ? 'open' : ''}">
+            <button
+              type="button"
+              class="layer-trigger"
+              data-layer-toggle="${idx}"
+              aria-expanded="${isOpen ? 'true' : 'false'}"
+            >
+              <span class="layer-step">${layer.step}</span>
+              <span class="layer-title">${layer.title}</span>
+              <span class="layer-summary">${layer.summary}</span>
+              <span class="layer-chevron">${icon('chevronDown', 16)}</span>
+            </button>
+            <div class="layer-body">
+              <div class="tag-row">
+                ${layer.skills
+                  .map(
+                    (skill) =>
+                      `<button type="button" class="skill-chip" data-skill-filter="${skill}">${skill}</button>`
+                  )
+                  .join('')}
+              </div>
+              <p class="layer-hint">Select any technology to filter matching systems in the project archive.</p>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    list.querySelectorAll('[data-layer-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.layerToggle);
+        if (openSet.has(idx)) openSet.delete(idx);
+        else openSet.add(idx);
+        draw();
+      });
+    });
+
+    list.querySelectorAll('[data-skill-filter]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        onSelectTech(chip.dataset.skillFilter);
+      });
+    });
+  }
+
+  draw();
+}
+
+function renderCaseStudies(openProject) {
+  const container = document.getElementById('case-list');
+  if (!container) return;
+
+  container.innerHTML = caseStudies
+    .map((cs, idx) => {
+      const reverse = idx % 2 === 1;
+      const nodesHtml = cs.diagramNodes
+        .map(
+          (node) => `
+            <div class="diagram-node">
+              <span class="diagram-node-step">${node.step}</span>
+              <div>
+                <span class="diagram-node-label">${node.label}</span>
+                <span class="diagram-node-sub">${node.sub}</span>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+
+      return `
+        <article class="case-row ${reverse ? 'reverse' : ''}">
+          <div class="case-diagram-col">
+            <div class="diagram-card">
+              <div class="diagram-head">
+                <span class="diagram-title">${cs.diagramTitle}</span>
+                <span class="diagram-badge">${cs.diagramBadge}</span>
+              </div>
+              <div class="diagram-flow">${nodesHtml}</div>
+            </div>
+          </div>
+
+          <div class="case-copy-col">
+            <div class="case-eyebrow">
+              <span>${cs.eyebrow}</span>
+              <span class="case-period">${cs.period}</span>
+            </div>
+            <h3 class="case-title">${cs.title}</h3>
+
+            <div class="case-spec-rows">
+              <div class="case-spec-row">
+                <span class="case-spec-key">Challenge</span>
+                <span class="case-spec-val">${cs.challenge}</span>
+              </div>
+              <div class="case-spec-row">
+                <span class="case-spec-key">Built</span>
+                <span class="case-spec-val">${cs.built}</span>
+              </div>
+              <div class="case-spec-row">
+                <span class="case-spec-key">Outcome</span>
+                <span class="case-spec-val strong">${cs.outcome}</span>
+              </div>
+            </div>
+
+            <div class="tag-row">
+              ${cs.stack.map((t) => `<span class="tag">${t}</span>`).join('')}
+            </div>
+
+            <div class="case-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-case="${cs.projectId}">
+                <span>Inspect full architecture</span>
+                ${icon('arrowUpRight', 15)}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('[data-open-case]').forEach((btn) => {
+    btn.addEventListener('click', () => openProject(btn.dataset.openCase));
+  });
+}
+
+function setupProjectsArchive(openProject) {
   const tabsEl = document.getElementById('project-filter-tabs');
   const tbody = document.getElementById('project-table-body');
   const searchInput = document.getElementById('project-search-input');
@@ -399,106 +433,233 @@ function setupProjectsIndex(openProject) {
   };
 }
 
-function setupSkillsMatrix(onSelectTech) {
-  const grid = document.getElementById('skills-grid');
-  const input = document.getElementById('skill-search-input');
-  const clearBtn = document.getElementById('skill-search-clear');
-  const searchIcon = document.getElementById('skill-search-icon');
-
-  if (searchIcon) searchIcon.innerHTML = icon('search', 14);
-  if (clearBtn) clearBtn.innerHTML = icon('x', 13);
-
-  function render(filter = '') {
-    const q = filter.trim().toLowerCase();
-    if (clearBtn) clearBtn.hidden = !filter.length;
-
-    grid.innerHTML = skillDomains
-      .map((group) => {
-        const itemsHtml = group.items
-          .map((item) => {
-            const match = q && item.toLowerCase().includes(q);
-            const dim = q && !match && !group.domain.toLowerCase().includes(q);
-            return `
-              <button
-                type="button"
-                class="skill-chip ${match ? 'matched' : ''} ${dim ? 'dimmed' : ''}"
-                data-skill-chip="${item}"
-                title="Filter projects using ${item}"
-              >${item}</button>
-            `;
-          })
-          .join('');
-
-        return `
-          <div class="skill-card">
-            <div class="skill-card-head">
-              <span class="skill-domain">
-                ${group.primary ? '<span class="status-dot"></span>' : ''}
-                <span>${group.domain}</span>
-              </span>
-              <span class="skill-count">${group.items.length}</span>
+function renderExperience() {
+  const list = document.getElementById('experience-list');
+  if (list) {
+    list.innerHTML = experience
+      .map(
+        (job) => `
+          <article class="exp-row">
+            <div class="exp-left">
+              <span class="exp-period">${job.period}</span>
+              <span class="exp-location">${job.location}</span>
+              <span class="exp-type">${job.type}</span>
             </div>
-            <div class="tag-row">${itemsHtml}</div>
+            <div>
+              <div class="exp-head">
+                <h3 class="exp-role">${job.role}</h3>
+                <span class="exp-company">${job.company}</span>
+              </div>
+              <p class="exp-summary">${job.summary}</p>
+              <ul class="exp-bullets">
+                ${job.highlights.map((h) => `<li>${h}</li>`).join('')}
+              </ul>
+              <div class="tag-row">
+                ${job.stack.map((t) => `<span class="tag">${t}</span>`).join('')}
+              </div>
+            </div>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  const eduBanner = document.getElementById('edu-banner');
+  if (eduBanner) {
+    eduBanner.innerHTML = `
+      <div class="edu-banner">
+        <div class="edu-banner-left">
+          <div class="edu-icon-box">${icon('graduationCap', 18)}</div>
+          <div>
+            <h3 class="edu-degree">${education.degree}</h3>
+            <p class="edu-school">${education.institution} · ${education.location}</p>
+          </div>
+        </div>
+        <span class="mono" style="font-size: 13px; color: var(--text-muted);">${education.period}</span>
+      </div>
+    `;
+  }
+}
+
+function renderProcess() {
+  const grid = document.getElementById('process-grid');
+  if (!grid) return;
+
+  grid.innerHTML = processSteps
+    .map(
+      (p) => `
+        <div class="process-card">
+          <span class="process-step">${p.step}</span>
+          <h3 class="process-title">${p.title}</h3>
+          <p class="process-detail">${p.detail}</p>
+        </div>
+      `
+    )
+    .join('');
+}
+
+function renderAbout() {
+  const grid = document.getElementById('about-grid');
+  if (!grid) return;
+
+  grid.innerHTML = `
+    <div class="about-portrait-card">
+      <img src="${profile.photo}" alt="${profile.name}, ${profile.role}" />
+      <span class="about-portrait-caption">${profile.name} · ${profile.location}</span>
+    </div>
+
+    <div class="about-copy">
+      <span class="section-index">06 / Background</span>
+      <h2 class="section-title">
+        ${profile.aboutHeadlineLead} <span class="accent-word">${profile.aboutHeadlineAccent}</span>
+      </h2>
+      ${profile.aboutParagraphs.map((p) => `<p>${p}</p>`).join('')}
+      <div class="about-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="print-resume-btn">
+          ${icon('printer', 15)}
+          <span>Print or save PDF resume</span>
+        </button>
+        <a href="${profile.github}" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+          ${icon('github', 15)}
+          <span>GitHub</span>
+        </a>
+        <a href="${profile.linkedin}" target="_blank" rel="noreferrer" class="btn btn-secondary btn-sm">
+          ${icon('linkedin', 15)}
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('print-resume-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+}
+
+function renderFaq() {
+  const list = document.getElementById('faq-list');
+  if (!list) return;
+
+  let openIdx = 0;
+
+  function draw() {
+    list.innerHTML = faqs
+      .map((item, idx) => {
+        const isOpen = idx === openIdx;
+        return `
+          <div class="faq-item ${isOpen ? 'open' : ''}">
+            <button
+              type="button"
+              class="faq-trigger"
+              data-faq-idx="${idx}"
+              aria-expanded="${isOpen ? 'true' : 'false'}"
+            >
+              <span>${item.q}</span>
+              <span class="faq-icon">${icon(isOpen ? 'minus' : 'plus', 16)}</span>
+            </button>
+            <p class="faq-answer">${item.a}</p>
           </div>
         `;
       })
       .join('');
 
-    grid.querySelectorAll('[data-skill-chip]').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        onSelectTech(chip.dataset.skillChip);
+    list.querySelectorAll('[data-faq-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.faqIdx);
+        openIdx = openIdx === idx ? -1 : idx;
+        draw();
       });
     });
   }
 
-  input?.addEventListener('input', () => render(input.value));
-  clearBtn?.addEventListener('click', () => {
-    if (input) input.value = '';
-    render('');
-    input?.focus();
-  });
-
-  render('');
+  draw();
 }
 
-function renderClosing() {
-  const container = document.getElementById('closing-grid');
-  if (!container) return;
+function renderContact() {
+  const grid = document.getElementById('contact-grid');
+  if (!grid) return;
 
-  container.innerHTML = `
-    <div style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="panel-card">
-        <div class="card-meta-row" style="margin-bottom: 0;">
-          <span class="card-category">
-            ${icon('graduationCap', 16)}
-            <span>Education</span>
-          </span>
-          <span class="card-period">${education.period}</span>
-        </div>
-        <div>
-          <h3 class="edu-degree">${education.degree}</h3>
-          <p class="edu-school">${education.institution}</p>
-          <span class="edu-meta">${education.location}</span>
-        </div>
-      </div>
+  const engagements = [
+    'Senior AI Role',
+    'Voice AI Platform',
+    'Agentic & RAG Build',
+    'Computer Vision',
+    'Technical Advisory'
+  ];
+  const timelines = ['Immediate', 'Within 30 days', 'Exploring'];
 
-      <div class="panel-card">
+  let selectedEngagement = engagements[0];
+  let selectedTimeline = timelines[0];
+
+  grid.innerHTML = `
+    <div class="panel-card">
+      <form class="inquiry-form" id="inquiry-form">
         <div>
-          <h3 class="edu-degree" style="font-size: 16px;">Engineering focus</h3>
-          <p class="card-summary" style="margin: 8px 0 0;">
-            ${profile.summary}
-          </p>
+          <span class="pill-group-label">What are we working on?</span>
+          <div class="pill-row" id="engagement-pills">
+            ${engagements
+              .map(
+                (item) => `
+                  <button
+                    type="button"
+                    class="scope-pill ${item === selectedEngagement ? 'selected' : ''}"
+                    data-engagement="${item}"
+                  >${item}</button>
+                `
+              )
+              .join('')}
+          </div>
         </div>
+
         <div>
-          <button type="button" class="btn btn-secondary btn-sm" id="print-resume-btn">
-            ${icon('printer', 15)}
-            <span>Print or save PDF</span>
+          <span class="pill-group-label">Target timeline</span>
+          <div class="pill-row" id="timeline-pills">
+            ${timelines
+              .map(
+                (item) => `
+                  <button
+                    type="button"
+                    class="scope-pill ${item === selectedTimeline ? 'selected' : ''}"
+                    data-timeline="${item}"
+                  >${item}</button>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="inq-name">Your name</label>
+            <input id="inq-name" type="text" placeholder="Alex Chen" required />
+          </div>
+          <div class="field">
+            <label for="inq-company">Company or team</label>
+            <input id="inq-company" type="text" placeholder="Acme AI" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inq-message">System scope or role summary</label>
+          <textarea id="inq-message" placeholder="Share stack, latency goals, or role details" required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <span class="form-hint">Opens prefilled in your mail client</span>
+          <button type="submit" class="btn btn-primary btn-sm">
+            ${icon('mail', 15)}
+            <span>Draft email</span>
           </button>
         </div>
-      </div>
+      </form>
     </div>
 
     <div class="panel-card">
+      <div>
+        <h3 class="edu-degree" style="font-size: 17px;">Direct channels</h3>
+        <p class="edu-school" style="margin-top: 4px;">Fastest response via email or WhatsApp / phone.</p>
+      </div>
+
       <div class="contact-rows">
         <div class="contact-row">
           <div class="contact-row-left">
@@ -554,32 +715,26 @@ function renderClosing() {
           </a>
         </div>
       </div>
-
-      <form class="inquiry-form" id="inquiry-form">
-        <div class="form-grid">
-          <div class="field">
-            <label for="inq-name">Your name</label>
-            <input id="inq-name" type="text" placeholder="Alex Chen" required />
-          </div>
-          <div class="field">
-            <label for="inq-topic">Engagement type</label>
-            <input id="inq-topic" type="text" placeholder="Senior AI Role / Voice AI Build" required />
-          </div>
-        </div>
-        <div class="field">
-          <label for="inq-message">Project or role brief</label>
-          <textarea id="inq-message" placeholder="Share timeline, system requirements, or team scope" required></textarea>
-        </div>
-        <div class="form-actions">
-          <span class="form-hint">Opens prefilled in your default mail client</span>
-          <button type="submit" class="btn btn-primary btn-sm">
-            ${icon('mail', 14)}
-            <span>Draft email</span>
-          </button>
-        </div>
-      </form>
     </div>
   `;
+
+  grid.querySelectorAll('[data-engagement]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      selectedEngagement = pill.dataset.engagement;
+      grid.querySelectorAll('[data-engagement]').forEach((p) =>
+        p.classList.toggle('selected', p.dataset.engagement === selectedEngagement)
+      );
+    });
+  });
+
+  grid.querySelectorAll('[data-timeline]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      selectedTimeline = pill.dataset.timeline;
+      grid.querySelectorAll('[data-timeline]').forEach((p) =>
+        p.classList.toggle('selected', p.dataset.timeline === selectedTimeline)
+      );
+    });
+  });
 
   document.getElementById('copy-email-btn')?.addEventListener('click', () => {
     copyText(profile.email, 'Email copied to clipboard');
@@ -589,24 +744,24 @@ function renderClosing() {
     copyText(profile.phone, 'Phone number copied');
   });
 
-  document.getElementById('print-resume-btn')?.addEventListener('click', () => {
-    window.print();
-  });
-
   document.getElementById('inquiry-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('inq-name')?.value.trim() || '';
-    const topic = document.getElementById('inq-topic')?.value.trim() || 'Engineering Inquiry';
+    const company = document.getElementById('inq-company')?.value.trim() || '';
     const message = document.getElementById('inq-message')?.value.trim() || '';
-    const subject = encodeURIComponent(`[Portfolio] ${topic} — ${name}`);
-    const body = encodeURIComponent(`Hi Sanwal,\n\n${message}\n\nBest,\n${name}`);
+    const subject = encodeURIComponent(`[${selectedEngagement}] ${name}${company ? ` · ${company}` : ''}`);
+    const body = encodeURIComponent(
+      `Hi Sanwal,\n\nEngagement: ${selectedEngagement}\nTimeline: ${selectedTimeline}\n${
+        company ? `Team/Company: ${company}\n` : ''
+      }\n${message}\n\nBest,\n${name}`
+    );
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
     showToast('Opening mail client');
   });
 }
 
 function setupScrollSpy() {
-  const sections = ['systems', 'experience', 'projects', 'stack', 'contact']
+  const sections = ['capabilities', 'layers', 'systems', 'experience', 'about']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
   const navLinks = Array.from(document.querySelectorAll('.site-header .nav-links .nav-link'));
@@ -643,14 +798,18 @@ function init() {
   const consoleEl = document.getElementById('hero-console');
   if (consoleEl) mountTelemetryConsole(consoleEl);
 
-  renderStats();
-  renderFeaturedSystems(drawer.open);
+  renderProofStrip();
+  renderOutcomes();
+
+  const projectsApi = setupProjectsArchive(drawer.open);
+  renderCapabilityLayers((tech) => projectsApi.filterByTechnology(tech));
+
+  renderCaseStudies(drawer.open);
   renderExperience();
-
-  const projectsApi = setupProjectsIndex(drawer.open);
-  setupSkillsMatrix((tech) => projectsApi.filterByTechnology(tech));
-
-  renderClosing();
+  renderProcess();
+  renderAbout();
+  renderFaq();
+  renderContact();
   setupScrollSpy();
 
   mountCommandPalette({
@@ -661,4 +820,3 @@ function init() {
 }
 
 init();
-

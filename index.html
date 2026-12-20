@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sanwal Khan — Senior Artificial Intelligence Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Sanwal Khan, Senior Artificial Intelligence Engineer specializing in Voice AI (LiveKit, Twilio SIP), Multi-Agent RAG pipelines, and Computer Vision."
+      content="Sanwal Khan — Senior Artificial Intelligence Engineer specializing in Voice AI (LiveKit, Twilio SIP), Multi-Agent RAG workflows, and production Computer Vision."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,9 +18,11 @@
     <link rel="stylesheet" href="./src/styles/main.css" />
     <script>
       (function () {
-        var saved = localStorage.getItem('sanwal-theme');
-        if (saved === 'light' || saved === 'dark') {
+        var saved = localStorage.getItem('sanwal-theme-v2');
+        if (saved === 'dark' || saved === 'light') {
           document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       })();
     </script>
@@ -36,11 +38,11 @@
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
-          <a class="nav-link" href="#systems">Systems</a>
+          <a class="nav-link" href="#capabilities">Capabilities</a>
+          <a class="nav-link" href="#layers">Layers</a>
+          <a class="nav-link" href="#systems">Production</a>
           <a class="nav-link" href="#experience">Experience</a>
-          <a class="nav-link" href="#projects">Projects</a>
-          <a class="nav-link" href="#stack">Stack</a>
-          <a class="nav-link" href="#contact">Contact</a>
+          <a class="nav-link" href="#about">About</a>
         </nav>
 
         <div class="nav-actions">
@@ -58,8 +60,8 @@
             type="button"
             class="icon-btn"
             id="theme-toggle-btn"
-            aria-label="Toggle color theme"
-            title="Toggle color theme"
+            aria-label="Switch to dark theme"
+            title="Toggle dark / light mode"
           ></button>
 
           <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Get in touch</a>
@@ -75,159 +77,208 @@
       </div>
 
       <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
-        <a class="nav-link" href="#systems">Systems</a>
+        <a class="nav-link" href="#capabilities">Capabilities</a>
+        <a class="nav-link" href="#layers">Layers</a>
+        <a class="nav-link" href="#systems">Production</a>
         <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#stack">Stack</a>
+        <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#contact">Contact</a>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- Hero & Live Systems Blueprint Console -->
+      <!-- Hero: Light Editorial Left + Dark Layered Architecture Centerpiece Right -->
       <section class="hero" id="top">
         <div class="container hero-grid">
           <div class="hero-copy enter" id="hero-copy"></div>
-          <div class="enter enter-delay-1" id="hero-console"></div>
+          <div class="hero-console-shell enter enter-delay-1" id="hero-console"></div>
         </div>
       </section>
 
-      <!-- Key Verified Figures -->
-      <section class="stats-section enter enter-delay-2" aria-label="Key engineering metrics">
+      <!-- 3-Column Verified Proof Strip -->
+      <section class="proof-band enter enter-delay-2" aria-label="Verified career outcomes">
         <div class="container">
-          <div class="stats-grid" id="stats-grid"></div>
+          <div class="proof-grid" id="proof-grid"></div>
         </div>
       </section>
 
-      <!-- Featured Production Systems -->
+      <!-- 01: Business Outcomes -->
+      <section class="section" id="capabilities">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">01 / Business impact</span>
+              <h2 class="section-title">
+                What production AI does <span class="accent-word">for your team</span>
+              </h2>
+              <p class="section-desc">
+                Practical voice, agentic, and computer vision architectures built for unit economics, reliability, and direct integration with existing software.
+              </p>
+            </div>
+          </div>
+          <div class="outcomes-grid" id="outcomes-grid"></div>
+        </div>
+      </section>
+
+      <!-- 02: Five Expandable Layers (Top to Core) -->
+      <section class="section section-band" id="layers">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">02 / Technical architecture</span>
+              <h2 class="section-title">
+                Five layers I build, <span class="accent-word">top to core</span>
+              </h2>
+              <p class="section-desc">
+                Expand any layer to inspect the production stack. Click any technology chip to filter matching systems in the project archive below.
+              </p>
+            </div>
+          </div>
+          <div class="layers-list" id="layers-list"></div>
+        </div>
+      </section>
+
+      <!-- 03: Alternating Zig-Zag Production Case Studies + 13-Project Archive -->
       <section class="section" id="systems">
         <div class="container">
           <div class="section-header">
             <div class="section-title-group">
-              <span class="section-index">01 / Selected architecture</span>
-              <h2 class="section-title">Featured production systems</h2>
+              <span class="section-index">03 / Selected work</span>
+              <h2 class="section-title">
+                Systems in production, <span class="accent-word">not demos</span>
+              </h2>
               <p class="section-desc">
-                End-to-end voice, multi-agent, and clinical AI platforms designed for low latency, cost control, and enterprise reliability.
+                Flagship voice and multi-agent architectures shipped end-to-end, followed by the full 13-project engineering archive.
               </p>
             </div>
           </div>
-          <div class="featured-grid" id="featured-grid"></div>
+
+          <div class="case-list" id="case-list"></div>
+
+          <div class="archive-divider" id="projects">
+            <div class="archive-head">
+              <div>
+                <h3 class="archive-title">Complete engineering archive (13 builds)</h3>
+                <p class="archive-sub">Filter by domain or search stack. Select any row to open the architecture drawer.</p>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filter projects by domain"></div>
+              <div class="search-wrap">
+                <span class="search-icon" id="project-search-icon"></span>
+                <input
+                  type="text"
+                  id="project-search-input"
+                  class="search-input"
+                  placeholder="Search projects or stack"
+                  aria-label="Search projects or stack"
+                />
+                <button
+                  type="button"
+                  id="project-search-clear"
+                  class="search-clear"
+                  aria-label="Clear search"
+                  hidden
+                ></button>
+              </div>
+            </div>
+
+            <div class="index-table-wrap">
+              <table class="index-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Timeline</th>
+                    <th scope="col">System</th>
+                    <th scope="col" class="col-cat">Domain</th>
+                    <th scope="col" class="col-metric">Outcome / Core</th>
+                    <th scope="col" class="col-action"><span class="sr-only">Inspect</span></th>
+                  </tr>
+                </thead>
+                <tbody id="project-table-body"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- Work Experience -->
-      <section class="section" id="experience">
+      <!-- 04: Career Experience & Education -->
+      <section class="section section-band" id="experience">
         <div class="container">
           <div class="section-header">
             <div class="section-title-group">
-              <span class="section-index">02 / Career timeline</span>
-              <h2 class="section-title">Work experience</h2>
+              <span class="section-index">04 / Track record</span>
+              <h2 class="section-title">
+                Five roles across <span class="accent-word">production and research</span>
+              </h2>
               <p class="section-desc">
-                Progression from deep learning research and computer vision to AI Department Head and Senior Voice &amp; Agentic Systems Engineer.
+                From live computer vision research and AI department leadership to senior voice and agentic systems architecture.
               </p>
             </div>
           </div>
           <div class="experience-list" id="experience-list"></div>
+          <div id="edu-banner"></div>
         </div>
       </section>
 
-      <!-- Complete Project Index -->
-      <section class="section" id="projects">
+      <!-- 05: Delivery Process -->
+      <section class="section" id="process">
         <div class="container">
           <div class="section-header">
             <div class="section-title-group">
-              <span class="section-index">03 / Engineering index</span>
-              <h2 class="section-title">All projects</h2>
+              <span class="section-index">05 / How I ship</span>
+              <h2 class="section-title">
+                Research <span class="accent-word">→ production</span>
+              </h2>
               <p class="section-desc">
-                Complete archive of 13 production systems, automation pipelines, and applied research builds. Select any row to inspect architecture details.
+                A repeatable engineering loop focused on latency budgets, clean API boundaries, and controllable inference costs.
               </p>
             </div>
           </div>
+          <div class="process-grid" id="process-grid"></div>
+        </div>
+      </section>
 
-          <div class="filter-bar">
-            <div class="filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filter projects by domain"></div>
-            <div class="search-wrap">
-              <span class="search-icon" id="project-search-icon"></span>
-              <input
-                type="text"
-                id="project-search-input"
-                class="search-input"
-                placeholder="Search projects or stack"
-                aria-label="Search projects or stack"
-              />
-              <button
-                type="button"
-                id="project-search-clear"
-                class="search-clear"
-                aria-label="Clear search"
-                hidden
-              ></button>
+      <!-- 06: Dedicated Editorial About with Large Portrait -->
+      <section class="section section-band" id="about">
+        <div class="container">
+          <div class="about-grid" id="about-grid"></div>
+        </div>
+      </section>
+
+      <!-- 07: Practical FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="faq-grid">
+            <div class="section-title-group">
+              <span class="section-index">07 / Details</span>
+              <h2 class="section-title">
+                Questions teams <span class="accent-word">ask first</span>
+              </h2>
+              <p class="section-desc">
+                Straight answers on architecture choices, voice infrastructure cost control, and cloud handoff.
+              </p>
             </div>
-          </div>
-
-          <div class="index-table-wrap">
-            <table class="index-table">
-              <thead>
-                <tr>
-                  <th scope="col">Timeline</th>
-                  <th scope="col">System</th>
-                  <th scope="col" class="col-cat">Domain</th>
-                  <th scope="col" class="col-metric">Outcome / Core</th>
-                  <th scope="col" class="col-action"><span class="sr-only">Inspect</span></th>
-                </tr>
-              </thead>
-              <tbody id="project-table-body"></tbody>
-            </table>
+            <div class="faq-list" id="faq-list"></div>
           </div>
         </div>
       </section>
 
-      <!-- Technical Stack & Domains -->
-      <section class="section" id="stack">
+      <!-- 08: Scoped Interactive Contact -->
+      <section class="section section-band" id="contact">
         <div class="container">
           <div class="section-header">
             <div class="section-title-group">
-              <span class="section-index">04 / Technical capabilities</span>
-              <h2 class="section-title">Stack and domains</h2>
+              <span class="section-index">08 / Start a conversation</span>
+              <h2 class="section-title">
+                Have an AI system that <span class="accent-word">needs to ship?</span>
+              </h2>
               <p class="section-desc">
-                Click any technology to filter matching projects in the archive above, or search across all 10 technical domains.
-              </p>
-            </div>
-            <div class="search-wrap">
-              <span class="search-icon" id="skill-search-icon"></span>
-              <input
-                type="text"
-                id="skill-search-input"
-                class="search-input"
-                placeholder="Filter skills (e.g. LiveKit, Qdrant)"
-                aria-label="Filter technical skills"
-              />
-              <button
-                type="button"
-                id="skill-search-clear"
-                class="search-clear"
-                aria-label="Clear skill filter"
-                hidden
-              ></button>
-            </div>
-          </div>
-          <div class="skills-grid" id="skills-grid"></div>
-        </div>
-      </section>
-
-      <!-- Education & Contact -->
-      <section class="section" id="contact">
-        <div class="container">
-          <div class="section-header">
-            <div class="section-title-group">
-              <span class="section-index">05 / Credentials &amp; contact</span>
-              <h2 class="section-title">Education and direct contact</h2>
-              <p class="section-desc">
-                Available for senior AI architecture roles, voice platform builds, and technical advisory engagements.
+                Select your engagement focus below or reach out directly via email, phone, GitHub, or LinkedIn.
               </p>
             </div>
           </div>
-          <div class="closing-grid" id="closing-grid"></div>
+          <div class="contact-grid" id="contact-grid"></div>
         </div>
       </section>
     </main>
@@ -235,7 +286,7 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>Sanwal Khan · Senior Artificial Intelligence Engineer</span>
-        <span class="mono">Faisalabad, Pakistan · Remote</span>
+        <span class="mono">Faisalabad, Pakistan · Remote &amp; Global</span>
       </div>
     </footer>
 
@@ -268,10 +319,9 @@
       </div>
     </div>
 
-    <!-- Subtle Copy Toast -->
+    <!-- Copy Toast -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>
-
