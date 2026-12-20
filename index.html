@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanwal Khan — Senior Artificial Intelligence Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sanwal Khan, Senior Artificial Intelligence Engineer specializing in Voice AI (LiveKit, Twilio SIP), Multi-Agent RAG pipelines, and Computer Vision."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem('sanwal-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Sanwal Khan home">
+          <span class="brand-mark">SK</span>
+          <span>Sanwal Khan</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a class="nav-link" href="#systems">Systems</a>
+          <a class="nav-link" href="#experience">Experience</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#stack">Stack</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn cmd-trigger-desktop"
+            id="open-cmd-btn"
+            aria-label="Open quick navigation"
+          >
+            <span id="cmd-search-icon"></span>
+            <span class="keycap">⌘K</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle-btn"
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+          ></button>
+
+          <a href="#contact" class="btn btn-primary btn-sm nav-cta-desktop">Get in touch</a>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          ></button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+        <a class="nav-link" href="#systems">Systems</a>
+        <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#stack">Stack</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero & Live Systems Blueprint Console -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy enter" id="hero-copy"></div>
+          <div class="enter enter-delay-1" id="hero-console"></div>
+        </div>
+      </section>
+
+      <!-- Key Verified Figures -->
+      <section class="stats-section enter enter-delay-2" aria-label="Key engineering metrics">
+        <div class="container">
+          <div class="stats-grid" id="stats-grid"></div>
+        </div>
+      </section>
+
+      <!-- Featured Production Systems -->
+      <section class="section" id="systems">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">01 / Selected architecture</span>
+              <h2 class="section-title">Featured production systems</h2>
+              <p class="section-desc">
+                End-to-end voice, multi-agent, and clinical AI platforms designed for low latency, cost control, and enterprise reliability.
+              </p>
+            </div>
+          </div>
+          <div class="featured-grid" id="featured-grid"></div>
+        </div>
+      </section>
+
+      <!-- Work Experience -->
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">02 / Career timeline</span>
+              <h2 class="section-title">Work experience</h2>
+              <p class="section-desc">
+                Progression from deep learning research and computer vision to AI Department Head and Senior Voice &amp; Agentic Systems Engineer.
+              </p>
+            </div>
+          </div>
+          <div class="experience-list" id="experience-list"></div>
+        </div>
+      </section>
+
+      <!-- Complete Project Index -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">03 / Engineering index</span>
+              <h2 class="section-title">All projects</h2>
+              <p class="section-desc">
+                Complete archive of 13 production systems, automation pipelines, and applied research builds. Select any row to inspect architecture details.
+              </p>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-tabs" id="project-filter-tabs" role="tablist" aria-label="Filter projects by domain"></div>
+            <div class="search-wrap">
+              <span class="search-icon" id="project-search-icon"></span>
+              <input
+                type="text"
+                id="project-search-input"
+                class="search-input"
+                placeholder="Search projects or stack"
+                aria-label="Search projects or stack"
+              />
+              <button
+                type="button"
+                id="project-search-clear"
+                class="search-clear"
+                aria-label="Clear search"
+                hidden
+              ></button>
+            </div>
+          </div>
+
+          <div class="index-table-wrap">
+            <table class="index-table">
+              <thead>
+                <tr>
+                  <th scope="col">Timeline</th>
+                  <th scope="col">System</th>
+                  <th scope="col" class="col-cat">Domain</th>
+                  <th scope="col" class="col-metric">Outcome / Core</th>
+                  <th scope="col" class="col-action"><span class="sr-only">Inspect</span></th>
+                </tr>
+              </thead>
+              <tbody id="project-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technical Stack & Domains -->
+      <section class="section" id="stack">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">04 / Technical capabilities</span>
+              <h2 class="section-title">Stack and domains</h2>
+              <p class="section-desc">
+                Click any technology to filter matching projects in the archive above, or search across all 10 technical domains.
+              </p>
+            </div>
+            <div class="search-wrap">
+              <span class="search-icon" id="skill-search-icon"></span>
+              <input
+                type="text"
+                id="skill-search-input"
+                class="search-input"
+                placeholder="Filter skills (e.g. LiveKit, Qdrant)"
+                aria-label="Filter technical skills"
+              />
+              <button
+                type="button"
+                id="skill-search-clear"
+                class="search-clear"
+                aria-label="Clear skill filter"
+                hidden
+              ></button>
+            </div>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Education & Contact -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="section-index">05 / Credentials &amp; contact</span>
+              <h2 class="section-title">Education and direct contact</h2>
+              <p class="section-desc">
+                Available for senior AI architecture roles, voice platform builds, and technical advisory engagements.
+              </p>
+            </div>
+          </div>
+          <div class="closing-grid" id="closing-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Sanwal Khan · Senior Artificial Intelligence Engineer</span>
+        <span class="mono">Faisalabad, Pakistan · Remote</span>
+      </div>
+    </footer>
+
+    <!-- Slide-over Architecture Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      class="drawer-panel"
+      id="project-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      aria-hidden="true"
+    ></aside>
+
+    <!-- Command Palette -->
+    <div class="cmd-backdrop" id="cmd-backdrop" aria-hidden="true">
+      <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="cmd-input-row">
+          <span id="cmd-modal-icon"></span>
+          <input
+            type="text"
+            id="cmd-input"
+            class="cmd-input"
+            placeholder="Jump to section, project, or action"
+            autocomplete="off"
+          />
+          <span class="keycap">Esc</span>
+        </div>
+        <div class="cmd-list" id="cmd-list" role="listbox"></div>
+      </div>
+    </div>
+
+    <!-- Subtle Copy Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+

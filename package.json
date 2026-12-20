@@ -1,0 +1,12 @@
+{
+  "name": "sanwal-khan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Senior Artificial Intelligence Engineer portfolio web application for Sanwal Khan",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs"
+  }
+}
+
