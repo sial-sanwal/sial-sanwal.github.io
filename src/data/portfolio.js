@@ -36,8 +36,8 @@ export const proofStrip = [
     detail: 'Led cross-functional AI teams at SOC Solutions LLC; current Senior AI Engineer at Botmer.'
   },
   {
-    figure: '13 production & research systems',
-    detail: 'Spanning omnichannel Voice AI, maternal healthcare (LUMS), RAG, and live YOLOv8 vision.'
+    figure: '14 production & research systems',
+    detail: 'Spanning omnichannel Voice AI, maternal healthcare (LUMS), RAG, and multi-camera vision.'
   }
 ];
 
@@ -67,7 +67,7 @@ export const businessOutcomes = [
     icon: 'eye',
     title: 'Deploy real-time vision analytics',
     description:
-      'Ship custom-trained YOLOv8 and OpenCV pipelines for live camera tracking, crowd analytics, fall/smoke alerts, and object classification.',
+      'Ship CPU-optimized InsightFace, ByteTrack, YOLOv8, and OpenCV pipelines for multi-camera face recognition, crowd analytics, and anomaly alerts.',
     metric: 'Live stream inference'
   }
 ];
@@ -131,6 +131,9 @@ export const capabilityLayers = [
     title: 'Computer Vision & Applied Analytics',
     summary: 'Custom dataset curation, real-time object detection, tracking, segmentation, and analytics dashboards.',
     skills: [
+      'InsightFace (buffalo_l)',
+      'ONNX Runtime',
+      'ByteTrack',
       'YOLOv8',
       'Vision Transformers (ViT)',
       'PyTorch',
@@ -299,6 +302,28 @@ export const caseStudies = [
       { step: '04', label: 'WordPress REST Publish', sub: 'Auto-sets Rank Math keywords, tags & artwork' }
     ],
     stack: ['Python', 'OpenAI API', 'Ollama (Llama 3.2)', 'Serper API', 'Google Sheets API', 'WordPress REST', 'Regex']
+  },
+  {
+    projectId: 'face-recognition-system',
+    eyebrow: 'Computer Vision · Access & Surveillance',
+    period: 'Dec 2025 – Jan 2026',
+    title: 'Multi-camera face recognition engineered for CPU-only cloud and on-prem deployments',
+    challenge:
+      'Enterprise access monitoring teams needed real-time identification across multiple RTSP/CCTV feeds without costly GPUs—plus an air-gapped local option to replace cloud databases and image CDNs.',
+    built:
+      'Built a Track-then-Recognize pipeline with InsightFace (buffalo_l 512-D embeddings on ONNX Runtime CPU), ByteTrack, adaptive quality re-checks, parallel multi-stream processing, a Flask REST API (13+ analytics/export endpoints), and a React + TypeScript dashboard—with dual Cloud and Local On-Premise branches.',
+    outcome:
+      'Delivered linear CPU scaling across multi-camera streams, recurring unknown-person tracking via a dedicated Qdrant Unknowns collection, and zero-cloud on-premise operation using local PostgreSQL, Docker Qdrant, and local storage.',
+    diagramTitle: 'Track-then-Recognize · Multi-Camera Pipeline',
+    diagramBadge: 'CPU-Only · Cloud + On-Prem',
+    diagramNodes: [
+      { step: '01', label: 'Multi-Stream Ingestion', sub: 'Parallel RTSP, webcam & video workers + N-frame skip' },
+      { step: '02', label: 'InsightFace + ByteTrack', sub: 'buffalo_l CPU inference, MOT tracking & best-frame selection' },
+      { step: '03', label: 'Qdrant Vector Search', sub: '512-D cosine match across Employees & Unknowns collections' },
+      { step: '04', label: 'PostgreSQL + Snapshots', sub: 'Side-by-side collages via Cloudinary or local filesystem' },
+      { step: '05', label: 'Flask API + React UI', sub: 'Live analytics, unknown_id filtering, timelines & CSV export' }
+    ],
+    stack: ['Python', 'InsightFace', 'ONNX Runtime', 'ByteTrack', 'OpenCV', 'Qdrant', 'PostgreSQL', 'Flask', 'React', 'TypeScript', 'Docker']
   }
 ];
 
@@ -426,6 +451,24 @@ export const projects = [
       'Automated topic queueing via Google Sheets API (gspread) and direct publishing via WordPress REST API including Rank Math focus keywords, categories, and AI featured images.'
     ],
     stack: ['Python', 'OpenAI API', 'Ollama (Llama 3.2)', 'Google Sheets API', 'WordPress REST API', 'Serper API', 'Regex', 'JSON']
+  },
+  {
+    id: 'face-recognition-system',
+    name: 'Real-Time Face Recognition & Access System',
+    subtitle: 'CPU-Optimized Track-then-Recognize Surveillance & Dashboard',
+    period: 'Dec 2025 – Jan 2026',
+    category: 'Computer Vision',
+    metric: 'CPU-only · Cloud + On-Prem',
+    summary:
+      'Production multi-camera facial recognition and access monitoring platform built on InsightFace (buffalo_l), ByteTrack, Qdrant, PostgreSQL, Flask, and a React/TypeScript dashboard—with both cloud and 100% local on-premise deployment pipelines.',
+    architecture: [
+      'Track-then-Recognize pipeline combining InsightFace (buffalo_l 512-D embeddings via ONNX Runtime CPU), ByteTrack multi-object tracking, best-frame quality scoring, and adaptive time/quality/size re-check retries.',
+      'Dual deployment architecture: cloud pipeline (Qdrant Cloud, PostgreSQL, Cloudinary CDN) and fully on-premise local pipeline (Docker Qdrant, local PostgreSQL, local filesystem storage, and migration utilities).',
+      'Recurring unknown-person tracking using a separate Qdrant Unknowns collection (auto-incrementing unknown_1, unknown_2 IDs) with PostgreSQL schema migrations and dashboard search filters.',
+      'Parallel multi-stream ingestion via Python multiprocessing supporting RTSP/HTTP CCTV streams, webcams, and video files with configurable frame skipping and side-by-side match collages.',
+      'Flask REST API (13+ access log analytics, date/hourly grouping, employee timelines, CSV exports, department/employee CRUD) paired with a React 19, TypeScript, Tailwind CSS, and Recharts admin dashboard.'
+    ],
+    stack: ['Python', 'InsightFace (buffalo_l)', 'ONNX Runtime', 'ByteTrack', 'OpenCV', 'Qdrant', 'PostgreSQL', 'Flask', 'React', 'TypeScript', 'Docker']
   },
   {
     id: 'ai-speech-therapist',
